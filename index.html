@@ -1539,15 +1539,16 @@ CONSULTAR CURSOS E <span class="dot">PREÇOS</span>
     <h2>Escolha um horário compatível com a sua <span class="dot">rotina</span></h2>
     <p class="lead">A disponibilidade de cada horário depende do curso e da abertura da respectiva turma. Confirme as vagas e os valores no catálogo ou com a secretaria antes de efectuar o pagamento.</p>
     <div class="schedule-card" style="max-width:760px;margin:30px auto 0">
-      <h3>Horários de referência aos sábados</h3>
+      <h3>Horários de referência das turmas</h3>
       <div class="sched-table">
         <div class="sched-row"><b>07:00 — 09:00</b><span class="turma">1.ª Turma</span></div>
         <div class="sched-row"><b>09:00 — 11:00</b><span class="turma">2.ª Turma</span></div>
         <div class="sched-row"><b>11:00 — 13:00</b><span class="turma">3.ª Turma</span></div>
         <div class="sched-row"><b>13:00 — 15:00</b><span class="turma">4.ª Turma</span></div>
         <div class="sched-row"><b>15:00 — 17:00</b><span class="turma">5.ª Turma</span></div>
+        <div class="sched-row"><b>18:00 — 20:00</b><span class="turma">6.ª Turma · último horário</span></div>
       </div>
-      <p style="font-size:.82rem;color:var(--muted);margin-top:14px">Os horários são indicativos. A secretaria confirmará a turma disponível para o curso escolhido.</p>
+      <p style="font-size:.82rem;color:var(--muted);margin-top:14px">O último horário disponível é das 18h00 às 20h00. A secretaria confirma a disponibilidade por curso.</p>
       <a href="#consulta" class="btn btn-primary" style="margin-top:14px">Ver cursos e condições</a>
     </div>
   </div>
@@ -2110,7 +2111,7 @@ Certificado de habilitações
 </li>
 
 <li>
-Taxa de inscrição: confirme o valor aplicável ao curso e à modalidade.
+Taxa de inscrição: 350 MT nos cursos de 2 meses; Educação de Infância tem valores próprios por modalidade.
 </li>
 
 </ul>
@@ -2130,8 +2131,7 @@ Formulário de pré-inscrição
 </h3>
 
 <p class="sub">
-Escolha primeiro a modalidade.
-O formulário mostrará os cursos correspondentes.
+Escolha a modalidade e o curso. A última turma funciona das 18h00 às 20h00.
 </p>
 
 
@@ -2268,6 +2268,9 @@ Sem preferência
 
 <option>
 15:00 — 17:00
+</option>
+<option>
+18:00 — 20:00
 </option>
 
 </select>
@@ -2520,23 +2523,13 @@ nav.querySelectorAll('a').forEach(a => {
 ========================= */
 
 const cursosSemana = [
-
-"Eletricidade Instaladora (+ Sistema Fotovoltaico)",
-
-"Eletricidade Industrial",
-
-"Mecânica Auto",
-
+"Eletricidade Instaladora",
+"Máquinas e Comandos Elétricos",
+"Excel Avançado",
 "Informática Básica",
-
-"Informática Avançada",
-
-"Educação de Infância",
-
 "Secretariado Executivo",
-
-"Inglês"
-
+"HST — Higiene e Segurança no Trabalho",
+"Educação de Infância"
 ];
 
 
@@ -2545,15 +2538,10 @@ const cursosSemana = [
 ========================= */
 
 const cursosSabado = [
-
-"Máquinas e Comandos Elétricos",
-
 "Eletricidade Instaladora",
-
+"Máquinas e Comandos Elétricos",
 "Informática Básica",
-
-"Sistema Fotovoltaico"
-
+"Educação de Infância"
 ];
 
 
@@ -2563,13 +2551,10 @@ const cursosSabado = [
 ========================= */
 
 const cursosPromoSabado = [
-
-"Máquinas e Comandos Elétricos",
-
 "Eletricidade Instaladora",
-
-"Informática Básica"
-
+"Máquinas e Comandos Elétricos",
+"Informática Básica",
+"Educação de Infância"
 ];
 
 
