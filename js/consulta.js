@@ -93,5 +93,6 @@
     document.querySelectorAll('[data-cz-filtro]').forEach(function(x){x.style.background=x===b?'var(--azul, #1a2c5b)':'';x.style.color=x===b?'#fff':'';});
     render();
   });
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',carregar);else carregar();
+  /* O catálogo e os preços oficiais são carregados do ficheiro local js/cursos-dados.js. */
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',render);else render();
 })();
