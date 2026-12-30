@@ -2685,7 +2685,7 @@ function carregarCursos(){
 
 
     cursoHelp.textContent =
-    'Os valores de inscrição e mensalidade variam conforme o curso e a modalidade. Consulte a tabela de cursos ou confirme com a secretaria.';
+    'Nos cursos de 2 meses: inscrição 350 MT e mensalidade 350 MT. Educação de Infância tem valores próprios conforme a modalidade.';
 
   }
 
@@ -2707,7 +2707,7 @@ function carregarCursos(){
 
 
     cursoHelp.textContent =
-    'Selecione o curso. O valor exacto da inscrição e da mensalidade será confirmado conforme a oferta em vigor.';
+    'Nos cursos de 2 meses: inscrição 350 MT e mensalidade 350 MT. Educação de Infância: inscrição 500 MT e mensalidade 1.800 MT.';
 
   }
 
@@ -2895,76 +2895,22 @@ function(e){
   + '\n';
 
 
-  /* =========================
-     SÁBADOS
-  ========================= */
-
-  if(
-    modalidadeValor === 'Aos sábados'
-  ){
-
-    if(turno){
-
-      texto +=
-      '*Turno:* '
-      + turno
-      + '\n';
-
-    }
-
-
-    /* SISTEMA FOTOVOLTAICO */
-
-    if(
-      cursoValor ===
-      'Sistema Fotovoltaico'
-    ){
-
-      texto +=
-      '*Valor:* confirmar o valor aplicável junto da secretaria.\n';
-
-      texto +=
-      '';
-
-    }
-
-
-    /* 2 CURSOS */
-
-    else if(segundo){
-
-      texto +=
-      '*Segundo curso:* '
-      + segundo
-      + '\n';
-
-      texto +=
-      '*Mensalidade:* confirmar o valor aplicável ao curso e à modalidade.\n';
-
-    }
-
-
-    /* 1 CURSO */
-
-    else{
-
-      texto +=
-      '*Mensalidade:* confirmar o valor aplicável ao curso e à modalidade.\n';
-
-    }
-
+  if(turno){
+    texto += '*Horário preferido:* ' + turno + '\n';
   }
 
+  if(cursoValor === 'Educação de Infância'){
+    if(modalidadeValor === 'Aos sábados'){
+      texto += '*Inscrição:* 800 MT\n*Mensalidade:* 800 MT\n*Duração:* 6 meses\n';
+    }else{
+      texto += '*Inscrição:* 500 MT\n*Mensalidade:* 1.800 MT\n*Duração:* 6 meses\n';
+    }
+  }else{
+    texto += '*Inscrição:* 350 MT\n*Mensalidade:* 350 MT\n*Duração:* 2 meses\n*Certificado:* 1.500 MT (em duas prestações)\n';
+  }
 
-  /* =========================
-     SEGUNDA A SEXTA
-  ========================= */
-
-  else{
-
-    texto +=
-    '*Taxa de inscrição:* confirmar o valor aplicável ao curso e à modalidade.\n';
-
+  if(segundo && modalidadeValor === 'Aos sábados'){
+    texto += '*Segundo curso:* ' + segundo + '\n';
   }
 
 
