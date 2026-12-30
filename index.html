@@ -2111,7 +2111,7 @@ Certificado de habilitações
 </li>
 
 <li>
-Taxa de inscrição: 350 MT nos cursos de 2 meses; Educação de Infância tem valores próprios por modalidade.
+Taxa única de inscrição: 500 MT nos cursos do panfleto de 1.800 MT. Os cursos do panfleto de 350 MT decorrem exclusivamente aos sábados.
 </li>
 
 </ul>
@@ -2506,12 +2506,6 @@ nav.querySelectorAll('a').forEach(a => {
 ========================= */
 
 const cursosSemana = [
-"Eletricidade Instaladora",
-"Máquinas e Comandos Elétricos",
-"Excel Avançado",
-"Informática Básica",
-"Secretariado Executivo",
-"HST — Higiene e Segurança no Trabalho",
 "Educação de Infância"
 ];
 
@@ -2523,7 +2517,10 @@ const cursosSemana = [
 const cursosSabado = [
 "Eletricidade Instaladora",
 "Máquinas e Comandos Elétricos",
+"Excel Avançado",
 "Informática Básica",
+"Secretariado Executivo",
+"HST — Higiene e Segurança no Trabalho",
 "Educação de Infância"
 ];
 
@@ -2536,8 +2533,10 @@ const cursosSabado = [
 const cursosPromoSabado = [
 "Eletricidade Instaladora",
 "Máquinas e Comandos Elétricos",
+"Excel Avançado",
 "Informática Básica",
-"Educação de Infância"
+"Secretariado Executivo",
+"HST — Higiene e Segurança no Trabalho"
 ];
 
 
@@ -2886,10 +2885,10 @@ function(e){
     if(modalidadeValor === 'Aos sábados'){
       texto += '*Inscrição:* 800 MT\n*Mensalidade:* 800 MT\n*Duração:* 6 meses\n';
     }else{
-      texto += '*Inscrição:* 500 MT\n*Mensalidade:* 1.800 MT\n*Duração:* 6 meses\n';
+      texto += '*Inscrição única:* 500 MT\n*Mensalidade:* 1.800 MT\n*Duração:* 6 meses\n';
     }
   }else{
-    texto += '*Inscrição:* 350 MT\n*Mensalidade:* 350 MT\n*Duração:* 2 meses\n*Certificado:* 1.500 MT (em duas prestações)\n';
+    texto += '*Inscrição:* 350 MT\n*Mensalidade:* 350 MT\n*Duração:* 2 meses\n*Modalidade:* exclusivamente aos sábados\n*Certificado:* 1.500 MT (em duas prestações)\n';
   }
 
   if(segundo && modalidadeValor === 'Aos sábados'){
