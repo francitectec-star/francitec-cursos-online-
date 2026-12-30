@@ -57,8 +57,8 @@
     if(c.descricao)h+='<div class="cz-desc">'+c.descricao+'</div>';
     if(c.condicoes)h+='<div class="cz-cond">'+c.condicoes+'</div>';
     if((c.variantes||[]).length)h+='<div class="cz-cond">Sábados: '+c.variantes.map(function(v){return v.modalidade+' — '+ENG.fmt(v.inscricao)+' inscrição · '+ENG.fmt(v.mensalidade)+'/mês';}).join(' · ')+'</div>';
-    h+='<a class="cz-btn" target="_blank" rel="noopener" href="'+ENG.whatsapp(c,info)+'">Enviar inscrição via WhatsApp</a>'
-      +'<div class="cz-nota">A abertura do WhatsApp não reserva a vaga — a inscrição é confirmada pela secretaria.</div></div>';
+    h+='<a class="cz-btn" target="_blank" rel="noopener" href="'+ENG.whatsapp(c,info)+'">Inscrever-me directamente</a>'
+      +'<div class="cz-nota">Ao clicar, o WhatsApp abre com os dados do curso. Não precisa de copiar o número; a secretaria confirma a inscrição.</div></div>';
     return h;
   }
   function tabelaNormais(){
