@@ -12,7 +12,19 @@
           var tem=(srv.cursos&&srv.cursos.length)||(srv.galeria&&srv.galeria.length);
           if(tem){
             sd.galeria=(srv.galeria&&srv.galeria.length)?srv.galeria:(sd.galeria||[]);
-            if(srv.cursos&&srv.cursos.length){sd.cursos=srv.cursos;sd.promocoes=srv.promocoes||[];}
+            if(srv.cursos&&srv.cursos.length){
+              var sementes=(window.CURSOS_DADOS_SEED||sd).cursos||[];
+              sd.cursos=srv.cursos.map(function(sc){
+                var base=sementes.find(function(x){return x.id===sc.id;});
+                var variantes=(sc.variantes||[]).slice();
+                (base&&base.variantes||[]).forEach(function(v){
+                  if(!variantes.some(function(x){return x.modalidade===v.modalidade;}))variantes.push(v);
+                });
+                sc.variantes=variantes;
+                return sc;
+              });
+              sd.promocoes=srv.promocoes||[];
+            }
             sd.historico=srv.historico&&srv.historico.length?srv.historico:(sd.historico||[]);
             if(srv.contactos&&srv.contactos.whatsapp)sd.contactos=srv.contactos;
             try{document.dispatchEvent(new Event('cursos-dados-carregados'));}catch(e){}
@@ -56,8 +68,14 @@
     if(c.horarios)h+='<div class="cz-cond">🕒 '+c.horarios+'</div>';
     if(c.descricao)h+='<div class="cz-desc">'+c.descricao+'</div>';
     if(c.condicoes)h+='<div class="cz-cond">'+c.condicoes+'</div>';
-    if((c.variantes||[]).length)h+='<div class="cz-cond">Sábados: '+c.variantes.map(function(v){return v.modalidade+' — '+ENG.fmt(v.inscricao)+' inscrição · '+ENG.fmt(v.mensalidade)+'/mês';}).join(' · ')+'</div>';
-    h+='<a class="cz-btn" target="_blank" rel="noopener" href="'+ENG.whatsapp(c,info)+'">Inscrever-me directamente</a>'
+    if((c.variantes||[]).length){
+      h+='<div class="cz-cond"><b>Outras modalidades:</b></div>';
+      h+=(c.variantes||[]).map(function(v){
+        var iv=ENG.preco(window.CURSOS_DADOS,c.id,v.modalidade);
+        return '<div class="cz-cond"><b>'+v.modalidade+'</b> · '+(v.duracao||c.duracao)+'<br>Inscrição: '+ENG.fmt(iv.inscricao)+' · Mensalidade: '+ENG.fmt(iv.mensalidade)+'/mês<br><a class="cz-btn" style="display:inline-block;margin-top:8px" target="_blank" rel="noopener" href="'+ENG.whatsapp(c,iv,v.modalidade)+'">Inscrever-me — '+v.modalidade+'</a></div>';
+      }).join('');
+    }
+    h+='<a class="cz-btn" target="_blank" rel="noopener" href="'+ENG.whatsapp(c,info)+'">Inscrever-me — '+c.modalidade+'</a>'
       +'<div class="cz-nota">Ao clicar, o WhatsApp abre com os dados do curso. Não precisa de copiar o número; a secretaria confirma a inscrição.</div></div>';
     return h;
   }
