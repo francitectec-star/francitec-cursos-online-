@@ -1237,6 +1237,26 @@ footer{
     padding:22px 18px
   }
 }
+
+/* PAGAMENTO ONLINE — 2027 */
+.payment-owner{max-width:720px;margin:0 auto 22px;padding:18px 22px;border-radius:14px;background:#eef4fb;text-align:center;border:1px solid #dce7f3}
+.payment-owner-label,.payment-network{display:block;color:var(--muted);font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.payment-owner strong{display:block;color:var(--navy);font-size:1.25rem;margin:3px 0}
+.payment-owner span:last-child{font-size:.82rem;color:var(--muted)}
+.payment-numbers{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.payment-number-card{padding:24px;border:1px solid #dce7f3;border-radius:16px;background:#fff;text-align:center;box-shadow:0 6px 20px rgba(10,37,64,.06)}
+.payment-number{display:block;color:var(--navy);font-size:clamp(1.6rem,4vw,2.2rem);letter-spacing:1px;margin:8px 0 15px}
+.payment-number-card .btn{min-width:170px}
+.payment-steps{max-width:900px;margin:22px auto;padding:24px 28px;border-radius:16px;background:#f5f8fc}
+.payment-steps h3,.payment-proof h3{color:var(--navy);margin-bottom:10px}
+.payment-steps ol{padding-left:22px;color:var(--text);display:grid;gap:8px;font-size:.9rem}
+.payment-warning{margin-top:16px;padding:12px 14px;border-left:4px solid var(--orange);background:#fff4eb;border-radius:8px;color:#75401e;font-size:.82rem}
+.payment-proof{max-width:900px;margin:25px auto 0;display:grid;grid-template-columns:.85fr 1.15fr;gap:28px;align-items:start;padding:28px;border:1px solid #e3eaf2;border-radius:18px;background:#fff;box-shadow:var(--shadow)}
+.payment-proof>div>p{color:var(--muted);font-size:.88rem}
+.payment-proof form{min-width:0}
+.payment-proof .field{margin-bottom:12px}
+@media(max-width:700px){.payment-numbers,.payment-proof{grid-template-columns:1fr}.payment-steps{padding:20px 18px}.payment-proof{padding:20px}.payment-number-card{padding:20px}}
+
 </style>
 </head>
 
@@ -1264,11 +1284,11 @@ class="logo-img">
 <a href="#sobre">Sobre</a>
 <a href="#consulta">Cursos</a>
 <a href="#promocoes">Promoções</a>
-<a href="#pagamento">Pagamentos</a>
+<a href="#pagamento">Pagar inscrição</a>
 <a href="#galeria">Galeria</a>
         <a href="#conquistas">Conquistas</a>
 <a href="#contacto">Contacto</a>
-<a href="#contacto" class="btn-nav">Pré-inscrição</a>
+<a href="#contacto" class="btn-nav">Inscrever-me</a>
 </div>
 
 </div>
@@ -1286,7 +1306,7 @@ class="logo-img">
 <div class="hero-content">
 
 <div class="hero-badge">
-📢 Inscrições abertas — Turma 2026
+📢 Inscrições abertas — Turmas 2027
 </div>
 
 <h1>
@@ -1383,7 +1403,7 @@ com componente prática e teórica, para jovens e adultos.
 </p>
 
 <div class="slogan">
-“Formamos hoje, transformamos o amanhã!”
+“O teu futuro começa aqui, do aprendizado à profissão.”
 </div>
 
 <ul class="sobre-list">
@@ -1987,203 +2007,79 @@ O turno será escolhido no formulário de pré-inscrição.
 
 
 <!-- =========================
-     PAGAMENTOS
+     PAGAMENTO DE INSCRIÇÃO
 ========================= -->
-
 <section class="pagamento" id="pagamento">
-
-<div class="container">
-
-<div class="pagamento-head">
-
-<span class="tag">
-Pagamento fácil
-</span>
-
-<h2>
-Pague a sua formação por
-<span class="dot">M-Pesa</span>
-</h2>
-
-<p class="lead">
-Escolha o pagamento correspondente à sua inscrição
-ou à promoção dos cursos aos sábados.
-</p>
-
-</div>
-
-
-<div class="pagamento-grid">
-
-
-<!-- INSCRIÇÃO -->
-
-<div class="pagamento-card">
-
-<div class="pagamento-icon">
-📝
-</div>
-
-<h3>
-Taxa de inscrição
-</h3>
-
-<div class="pagamento-preco">
-800 <small>MT</small>
-</div>
-
-<p>
-Pagamento da taxa de inscrição.
-</p>
-
-<a
-href="https://zumbopay.com/pay/taxa-de-inscricao-franci-oer"
-class="btn btn-primary"
-target="_blank"
-rel="noopener">
-
-💳 Pagar inscrição
-
-</a>
-
-</div>
-
-
-<!-- 1 CURSO -->
-
-<div class="pagamento-card destaque">
-
-<span class="pagamento-selo">
-PROMOÇÃO
-</span>
-
-<div class="pagamento-icon">
-🎓
-</div>
-
-<h3>
-1 curso aos sábados
-</h3>
-
-<div class="pagamento-preco">
-4.000 <small>MT</small>
-</div>
-
-<p>
-Taxa promocional para 1 curso aos sábados.
-Não inclui Sistema Fotovoltaico.
-</p>
-
-<a
-href="https://zumbopay.com/pay/cursos-de-sabados-1-curs"
-class="btn btn-orange"
-target="_blank"
-rel="noopener">
-
-🎓 Pagar 1 curso
-
-</a>
-
-</div>
-
-
-<!-- 2 CURSOS -->
-
-<div class="pagamento-card destaque">
-
-<span class="pagamento-selo">
-PROMOÇÃO
-</span>
-
-<div class="pagamento-icon">
-🎓🎓
-</div>
-
-<h3>
-2 cursos aos sábados
-</h3>
-
-<div class="pagamento-preco">
-4.000 <small>MT</small>
-</div>
-
-<p>
-Taxa promocional para 2 cursos aos sábados.
-Não inclui Sistema Fotovoltaico.
-</p>
-
-<a
-href="https://zumbopay.com/pay/curso-de-sabado-2-cursos-nn7"
-class="btn btn-orange"
-target="_blank"
-rel="noopener">
-
-🎓🎓 Pagar 2 cursos
-
-</a>
-
-</div>
-
-
-</div>
-
-
-<!-- M-PESA -->
-
-<div class="mpesa-info">
-
-<div class="mpesa-icon">
-📱
-</div>
-
-<div>
-
-<h3>
-Pagamento direto por M-Pesa
-</h3>
-
-<p>
-<strong>Número M-Pesa:</strong>
-</p>
-
-<strong class="mpesa-number">
-841 069 443
-</strong>
-
-<span class="mpesa-holder">
-Titular: Francisco Armando Cossa
-</span>
-
-<small>
-Antes de confirmar, verifique se o nome do beneficiário é
-Francisco Armando Cossa.
-</small>
-
-<a
-href="tel:*150%23"
-class="btn btn-primary"
-style="margin-top:12px">
-
-📱 Pagar por M-Pesa
-
-</a>
-
-<a
-href="#contacto"
-class="btn btn-orange"
-style="margin-top:12px">
-
-📤 Enviar comprovativo
-
-</a>
-
-</div>
-
-</div>
-
-</div>
+  <div class="container">
+    <div class="pagamento-head">
+      <span class="tag">Inscrição online</span>
+      <h2>Faça o pagamento da sua <span class="dot">inscrição</span></h2>
+      <p class="lead">Pode efectuar o pagamento directamente pelo seu serviço de carteira móvel, usando um dos números oficiais abaixo. Confirme sempre o nome do titular antes de concluir a operação.</p>
+    </div>
+
+    <div class="payment-owner">
+      <span class="payment-owner-label">Titular dos números</span>
+      <strong>Francisco Armando Cossa</strong>
+      <span>Centro de Formação Profissional Francitec</span>
+    </div>
+
+    <div class="payment-numbers">
+      <article class="payment-number-card">
+        <span class="payment-network">Número de pagamento 1</span>
+        <strong class="payment-number" id="payment-number-1">852 652 545</strong>
+        <button class="btn btn-primary copy-payment" type="button" data-copy="852652545">Copiar número</button>
+      </article>
+      <article class="payment-number-card">
+        <span class="payment-network">Número de pagamento 2</span>
+        <strong class="payment-number" id="payment-number-2">879 444 018</strong>
+        <button class="btn btn-primary copy-payment" type="button" data-copy="879444018">Copiar número</button>
+      </article>
+    </div>
+
+    <div class="payment-steps">
+      <h3>Como efectuar a inscrição</h3>
+      <ol>
+        <li>Preencha primeiro a pré-inscrição e confirme o curso e a modalidade.</li>
+        <li>Consulte o valor exacto da taxa de inscrição aplicável ao curso escolhido.</li>
+        <li>Transfira o valor para um dos números apresentados. O titular deverá aparecer como <strong>Francisco Armando Cossa</strong>.</li>
+        <li>Preencha o formulário abaixo e envie o comprovativo pelo WhatsApp.</li>
+      </ol>
+      <p class="payment-warning">A transferência não confirma automaticamente a matrícula. A inscrição será validada pela secretaria após a conferência do pagamento e dos dados do candidato.</p>
+    </div>
+
+    <div class="payment-proof">
+      <div>
+        <span class="tag">Enviar comprovativo</span>
+        <h3>Já efectuou o pagamento?</h3>
+        <p>Indique os seus dados. O WhatsApp será aberto com a mensagem preparada. Anexe a fotografia ou captura do comprovativo antes de enviar.</p>
+      </div>
+      <form id="payment-proof-form">
+        <div class="field">
+          <label for="pay-name">Nome completo</label>
+          <input id="pay-name" type="text" placeholder="Nome do candidato" required>
+        </div>
+        <div class="field">
+          <label for="pay-phone">Número de telefone</label>
+          <input id="pay-phone" type="tel" placeholder="Seu contacto" required>
+        </div>
+        <div class="field">
+          <label for="pay-course">Curso e modalidade</label>
+          <input id="pay-course" type="text" placeholder="Ex.: Eletricidade Instaladora — sábado" required>
+        </div>
+        <div class="field">
+          <label for="pay-amount">Valor pago (MT)</label>
+          <input id="pay-amount" type="number" min="1" step="1" placeholder="Indique o valor transferido" required>
+        </div>
+        <div class="field">
+          <label for="pay-reference">Referência ou código da transacção (opcional)</label>
+          <input id="pay-reference" type="text" placeholder="Código que aparece no comprovativo">
+        </div>
+        <button class="btn btn-orange" type="submit">Enviar dados e comprovativo pelo WhatsApp</button>
+        <p class="form-note">Depois de abrir o WhatsApp, anexe o comprovativo da transacção à conversa.</p>
+      </form>
+    </div>
+  </div>
 </section>
-
 
 <!-- =========================
      GALERIA
@@ -3008,7 +2904,7 @@ Khongolote — Maputo
 
 <div class="foot-bottom">
 
-© 2026 Francitec — Centro de Formação Profissional ·
+© 2027 Francitec — Centro de Formação Profissional ·
 Maputo, Moçambique · Todos os direitos reservados.
 
 </div>
@@ -3570,8 +3466,41 @@ function(e){
 
 </script>
 
-<script src="js/cursos-dados.js?v=2.9"></script>
-<script src="js/consulta.js?v=2.9"></script>
+
+<script>
+(function(){
+  document.querySelectorAll('.copy-payment').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var number=btn.getAttribute('data-copy');
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(number).then(function(){
+          var old=btn.textContent;btn.textContent='Número copiado';setTimeout(function(){btn.textContent=old;},1800);
+        }).catch(function(){window.prompt('Copie o número de pagamento:',number);});
+      }else{window.prompt('Copie o número de pagamento:',number);}
+    });
+  });
+  var form=document.getElementById('payment-proof-form');
+  if(form)form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=function(id){return document.getElementById(id).value.trim();};
+    var lines=[
+      'Olá Francitec. Já efectuei o pagamento da taxa de inscrição e envio os meus dados para validação.',
+      '',
+      '*Nome:* '+v('pay-name'),
+      '*Telefone:* '+v('pay-phone'),
+      '*Curso/modalidade:* '+v('pay-course'),
+      '*Valor pago:* '+v('pay-amount')+' MT',
+      '*Referência da transacção:* '+(v('pay-reference')||'Não indicada'),
+      '',
+      'Vou anexar o comprovativo nesta conversa. Por favor, confirmem a recepção e a validação do pagamento.'
+    ];
+    window.open('https://wa.me/258852652545?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
+  });
+})();
+</script>
+
+<script src="js/cursos-dados.js?v=3.0"></script>
+<script src="js/consulta.js?v=3.0"></script>
 <script src="js/galeria.js?v=1.0"></script>
 
 <div id="lb" onclick="this.style.display='none'" style="display:none;position:fixed;inset:0;background:rgba(10,20,45,.92);z-index:2000;cursor:zoom-out;text-align:center">
