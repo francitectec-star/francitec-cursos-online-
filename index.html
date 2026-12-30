@@ -2111,7 +2111,7 @@ Certificado de habilitações
 </li>
 
 <li>
-Taxa única de inscrição: 500 MT nos cursos do panfleto de 1.800 MT. Os cursos do panfleto de 350 MT decorrem exclusivamente aos sábados.
+Cursos de segunda a sexta: inscrição única 500 MT. Mensalidade 1.800 MT; Sistema Fotovoltaico: 4.000 MT/mês. Aos sábados aplicam-se condições próprias.
 </li>
 
 </ul>
@@ -2131,7 +2131,7 @@ Formulário de pré-inscrição
 </h3>
 
 <p class="sub">
-Escolha a modalidade e o curso. A última turma funciona das 18h00 às 20h00.
+Escolha a modalidade e o curso. A última turma de segunda a sexta funciona das 18h00 às 20h00.
 </p>
 
 
@@ -2307,7 +2307,7 @@ style="display:none">
 class="note"
 style="margin-top:0">
 
-Os cursos e valores apresentados no catálogo correspondem à oferta formativa divulgada para 2027.
+Sistema Fotovoltaico: 2 meses, 4.000 MT por mês e inscrição única de 500 MT.
 
 </div>
 
@@ -2506,7 +2506,15 @@ nav.querySelectorAll('a').forEach(a => {
 ========================= */
 
 const cursosSemana = [
-"Educação de Infância"
+"Educação de Infância",
+"Mecânica Auto",
+"Eletricidade Instaladora + Sistema Fotovoltaico",
+"Eletricidade Industrial",
+"Refrigeração e Climatização",
+"Informática Avançada",
+"Eletricidade Auto",
+"Canalização",
+"Sistema Fotovoltaico"
 ];
 
 
@@ -2667,7 +2675,7 @@ function carregarCursos(){
 
 
     cursoHelp.textContent =
-    'Nos cursos de 2 meses: inscrição 350 MT e mensalidade 350 MT. Educação de Infância tem valores próprios conforme a modalidade.';
+    'Cursos de sábado: inscrição 350 MT e mensalidade 350 MT. Educação de Infância aos sábados: 800 MT de inscrição e 800 MT por mês.';
 
   }
 
@@ -2689,7 +2697,7 @@ function carregarCursos(){
 
 
     cursoHelp.textContent =
-    'Nos cursos de 2 meses: inscrição 350 MT e mensalidade 350 MT. Educação de Infância: inscrição 500 MT e mensalidade 1.800 MT.';
+    'Cursos de segunda a sexta: inscrição única 500 MT. Mensalidade 1.800 MT e duração de 6 meses, excepto Informática Avançada (2 meses) e Sistema Fotovoltaico (4.000 MT/mês durante 2 meses).';
 
   }
 
@@ -2881,14 +2889,18 @@ function(e){
     texto += '*Horário preferido:* ' + turno + '\n';
   }
 
-  if(cursoValor === 'Educação de Infância'){
-    if(modalidadeValor === 'Aos sábados'){
+  if(modalidadeValor === 'Aos sábados'){
+    if(cursoValor === 'Educação de Infância'){
       texto += '*Inscrição:* 800 MT\n*Mensalidade:* 800 MT\n*Duração:* 6 meses\n';
     }else{
-      texto += '*Inscrição única:* 500 MT\n*Mensalidade:* 1.800 MT\n*Duração:* 6 meses\n';
+      texto += '*Inscrição:* 350 MT\n*Mensalidade:* 350 MT\n*Duração:* 2 meses\n*Modalidade:* exclusivamente aos sábados\n*Certificado:* 1.500 MT (em duas prestações)\n';
     }
+  }else if(cursoValor === 'Sistema Fotovoltaico'){
+    texto += '*Inscrição única:* 500 MT\n*Mensalidade:* 4.000 MT\n*Duração:* 2 meses\n';
+  }else if(cursoValor === 'Informática Avançada'){
+    texto += '*Inscrição única:* 500 MT\n*Mensalidade:* 1.800 MT\n*Duração:* 2 meses\n';
   }else{
-    texto += '*Inscrição:* 350 MT\n*Mensalidade:* 350 MT\n*Duração:* 2 meses\n*Modalidade:* exclusivamente aos sábados\n*Certificado:* 1.500 MT (em duas prestações)\n';
+    texto += '*Inscrição única:* 500 MT\n*Mensalidade:* 1.800 MT\n*Duração:* 6 meses\n';
   }
 
   if(segundo && modalidadeValor === 'Aos sábados'){
