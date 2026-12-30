@@ -1,7 +1,7 @@
 /* FRANCITEC — secção CONSULTAR CURSOS E PREÇOS (v2.0) */
 (function(){
   var SD=window.CURSOS_DADOS, ENG=window.SPI_PROMO;
-  var filtro='todos', busca='';
+  var filtroModalidade='todos', filtroEstado='todos', busca='';
   function carregar(){
     fetch('https://spi-francitec.onrender.com/api/public/cursos',{cache:'no-store'})
       .then(function(r){return r.json();})
@@ -35,25 +35,40 @@
       .catch(function(){ render(); });
   }
   function passamFiltro(){
-    return (window.CURSOS_DADOS.cursos||[]).filter(function(c){
-      if(!c.disponivel&&filtro!=='todos')return false;
-      var st=null, pr=ENG.paraCurso(window.CURSOS_DADOS,c.id);
-      st=pr?ENG.estado(pr):null;
-      if(busca&&(c.nome+' '+c.categoria+' '+c.descricao).toLowerCase().indexOf(busca)<0)return false;
-      if(filtro==='todos')return true;
-      if(filtro==='promocao')return st==='ACTIVA';
-      if(filtro==='normal')return st!=='ACTIVA';
-      if(filtro==='futuras')return st==='AGENDADA';
-      if(filtro==='terminadas')return st==='TERMINADA';
-      return true;
+    var cursos=window.CURSOS_DADOS.cursos||[], lista=[], vistos={};
+    cursos.forEach(function(c){
+      if(!c.disponivel)return;
+      var modalidades=[{nome:c.modalidade,duracao:c.duracao,base:true}].concat((c.variantes||[]).map(function(v){
+        return {nome:v.modalidade,duracao:v.duracao||c.duracao,base:false};
+      }));
+      modalidades.forEach(function(m){
+        var isSabado=String(m.nome||'').toLowerCase().indexOf('sábado')>=0;
+        var isSemana=String(m.nome||'').toLowerCase().indexOf('segunda')>=0;
+        if(filtroModalidade==='semana'&&!isSemana)return;
+        if(filtroModalidade==='sabado'&&!isSabado)return;
+        if(filtroModalidade==='todos'&&!isSemana&&!isSabado)return;
+        var chave=(c.nome+'|'+m.nome).toLowerCase();
+        if(vistos[chave])return;
+        var info=ENG.preco(window.CURSOS_DADOS,c.id,m.base?undefined:m.nome);
+        var pr=info&&info.promocao, estado=pr?ENG.estado(pr):'NORMAL';
+        if(filtroEstado==='promocao'&&estado!=='ACTIVA')return;
+        if(filtroEstado==='normal'&&estado==='ACTIVA')return;
+        if(filtroEstado==='futuras'&&estado!=='AGENDADA')return;
+        if(filtroEstado==='terminadas'&&estado!=='TERMINADA')return;
+        if(busca&&(c.nome+' '+(c.categoria||'')+' '+(c.descricao||'')).toLowerCase().indexOf(busca)<0)return;
+        vistos[chave]=true;
+        lista.push({curso:c,modalidade:m.nome,duracao:m.duracao,base:m.base});
+      });
     });
+    return lista;
   }
-  function ficha(c){
-    var info=ENG.preco(window.CURSOS_DADOS,c.id);
+  function ficha(item){
+    var c=item.curso, modalidade=item.modalidade;
+    var info=ENG.preco(window.CURSOS_DADOS,c.id,item.base?undefined:modalidade);
     var h='<div class="cz-card" data-id="'+c.id+'">'
       +(c.imagem?'<img class="cz-img" src="'+c.imagem+'" alt="'+c.nome+'" style="width:100%;height:120px;object-fit:cover;border-radius:10px;margin-bottom:10px">':'')
       +'<div class="cz-nome">'+c.nome+'</div>'
-      +'<div class="cz-meta">'+(c.categoria||'')+' · '+c.duracao+' · '+c.modalidade+'</div>';
+      + '<div class="cz-meta">'+(c.categoria||'')+' · '+item.duracao+' · '+modalidade+'</div>';
     if(info.estado==='PROMOCAO'){
       h+='<div class="cz-precos"><span class="cz-normal-riscado">'+ENG.fmt(info.normalMensalidade)+'</span>'
         +'<span class="cz-promo">'+ENG.fmt(info.mensalidade)+'/mês</span></div>'
@@ -65,17 +80,10 @@
       if(prF.length)h+='<span class="cz-badge">'+ENG.estado(prF[0])+(prF[0].inicio&&ENG.estado(prF[0])==='AGENDADA'?' desde '+ENG.dataBR(prF[0].inicio):'')+'</span>';
     }
     h+='<div class="cz-insc">Inscrição: '+ENG.fmt(info.inscricao)+(c.taxaCertificado?' · Certificado: '+ENG.fmt(c.taxaCertificado):'')+'</div>';
-    if(c.horarios)h+='<div class="cz-cond">🕒 '+c.horarios+'</div>';
+    if(c.horarios)h+='<div class="cz-cond">🕒 '+(modalidade==='Aos sábados'?'Aulas aos sábados':c.horarios)+'</div>';
     if(c.descricao)h+='<div class="cz-desc">'+c.descricao+'</div>';
     if(c.condicoes)h+='<div class="cz-cond">'+c.condicoes+'</div>';
-    if((c.variantes||[]).length){
-      h+='<div class="cz-cond"><b>Outras modalidades:</b></div>';
-      h+=(c.variantes||[]).map(function(v){
-        var iv=ENG.preco(window.CURSOS_DADOS,c.id,v.modalidade);
-        return '<div class="cz-cond"><b>'+v.modalidade+'</b> · '+(v.duracao||c.duracao)+'<br>Inscrição: '+ENG.fmt(iv.inscricao)+' · Mensalidade: '+ENG.fmt(iv.mensalidade)+'/mês<br><a class="cz-btn" style="display:inline-block;margin-top:8px" target="_blank" rel="noopener" href="'+ENG.whatsapp(c,iv,v.modalidade)+'">Inscrever-me — '+v.modalidade+'</a></div>';
-      }).join('');
-    }
-    h+='<a class="cz-btn" target="_blank" rel="noopener" href="'+ENG.whatsapp(c,info)+'">Inscrever-me — '+c.modalidade+'</a>'
+    h+='<a class="cz-btn" target="_blank" rel="noopener" href="'+ENG.whatsapp(c,info,modalidade)+'">Inscrever-me — '+modalidade+'</a>'
       +'<div class="cz-nota">Ao clicar, o WhatsApp abre com os dados do curso. Não precisa de copiar o número; a secretaria confirma a inscrição.</div></div>';
     return h;
   }
@@ -106,9 +114,27 @@
     if(e.target&&e.target.id==='cz-busca'){busca=e.target.value.toLowerCase().trim();render();}
   });
   document.addEventListener('click',function(e){
-    var b=e.target.closest('[data-cz-filtro]');if(!b)return;
-    filtro=b.dataset.czFiltro;
-    document.querySelectorAll('[data-cz-filtro]').forEach(function(x){x.style.background=x===b?'var(--azul, #1a2c5b)':'';x.style.color=x===b?'#fff':'';});
+    var m=e.target.closest('[data-cz-filtro]');
+    var st=e.target.closest('[data-cz-estado]');
+    if(!m&&!st)return;
+    if(m){
+      filtroModalidade=m.dataset.czFiltro;
+      document.querySelectorAll('[data-cz-filtro]').forEach(function(x){
+        var ativo=x===m;
+        x.style.background=ativo?'var(--navy, #0a2540)':'';
+        x.style.color=ativo?'var(--gold, #f5b800)':'';
+        x.style.borderColor=ativo?'var(--gold, #f5b800)':'';
+      });
+    }
+    if(st){
+      filtroEstado=st.dataset.czEstado;
+      document.querySelectorAll('[data-cz-estado]').forEach(function(x){
+        var ativo=x===st;
+        x.style.background=ativo?'var(--navy, #0a2540)':'';
+        x.style.color=ativo?'var(--gold, #f5b800)':'';
+        x.style.borderColor=ativo?'var(--gold, #f5b800)':'';
+      });
+    }
     render();
   });
   /* O catálogo e os preços oficiais são carregados do ficheiro local js/cursos-dados.js. */
