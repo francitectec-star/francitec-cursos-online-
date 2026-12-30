@@ -2111,7 +2111,7 @@ Certificado de habilitações
 </li>
 
 <li>
-Cursos de segunda a sexta: inscrição única 500 MT. Mensalidade 1.800 MT; Sistema Fotovoltaico: 4.000 MT/mês. Aos sábados aplicam-se condições próprias.
+Segunda a sexta: inscrição 500 MT e mensalidade 1.800 MT, excepto Sistema Fotovoltaico (4.000 MT/mês, 2 meses). Aos sábados: Educação de Infância (inscrição 800 MT, mensalidade 800 MT, 6 meses) e Sistema Fotovoltaico (inscrição 500 MT, mensalidade 2.670 MT, 3 meses).
 </li>
 
 </ul>
@@ -2307,7 +2307,7 @@ style="display:none">
 class="note"
 style="margin-top:0">
 
-Sistema Fotovoltaico: 2 meses, 4.000 MT por mês e inscrição única de 500 MT.
+Sistema Fotovoltaico aos sábados: 3 meses, mensalidade de 2.670 MT e inscrição única de 500 MT.
 
 </div>
 
@@ -2529,7 +2529,8 @@ const cursosSabado = [
 "Informática Básica",
 "Secretariado Executivo",
 "HST — Higiene e Segurança no Trabalho",
-"Educação de Infância"
+"Educação de Infância",
+"Sistema Fotovoltaico"
 ];
 
 
@@ -2675,7 +2676,7 @@ function carregarCursos(){
 
 
     cursoHelp.textContent =
-    'Cursos de sábado: inscrição 350 MT e mensalidade 350 MT. Educação de Infância aos sábados: 800 MT de inscrição e 800 MT por mês.';
+    'Cursos de sábado: inscrição 350 MT e mensalidade 350 MT (2 meses), excepto Educação de Infância (inscrição 800 MT, mensalidade 800 MT, 6 meses) e Sistema Fotovoltaico (inscrição 500 MT, mensalidade 2.670 MT, 3 meses).';
 
   }
 
@@ -2890,7 +2891,9 @@ function(e){
   }
 
   if(modalidadeValor === 'Aos sábados'){
-    if(cursoValor === 'Educação de Infância'){
+    if(cursoValor === 'Sistema Fotovoltaico'){
+      texto += '*Inscrição:* 500 MT\n*Mensalidade:* 2.670 MT\n*Duração:* 3 meses\n';
+    }else if(cursoValor === 'Educação de Infância'){
       texto += '*Inscrição:* 800 MT\n*Mensalidade:* 800 MT\n*Duração:* 6 meses\n';
     }else{
       texto += '*Inscrição:* 350 MT\n*Mensalidade:* 350 MT\n*Duração:* 2 meses\n*Modalidade:* exclusivamente aos sábados\n*Certificado:* 1.500 MT (em duas prestações)\n';
