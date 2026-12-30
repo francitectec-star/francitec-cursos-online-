@@ -82,7 +82,12 @@
     h+='<div class="cz-insc">Inscrição: '+ENG.fmt(info.inscricao)+(c.taxaCertificado?' · Certificado: '+ENG.fmt(c.taxaCertificado):'')+'</div>';
     if(c.horarios)h+='<div class="cz-cond">🕒 '+(modalidade==='Aos sábados'?'Aulas aos sábados':c.horarios)+'</div>';
     if(c.descricao)h+='<div class="cz-desc">'+c.descricao+'</div>';
-    if(c.condicoes)h+='<div class="cz-cond">'+c.condicoes+'</div>';
+    if(modalidade==='Aos sábados'){
+      h+='<div class="cz-cond">Inscrição: '+ENG.fmt(info.inscricao)+' · Mensalidade: '+ENG.fmt(info.mensalidade)+'/mês · Duração: '+item.duracao+'</div>';
+      if(c.taxaCertificado)h+='<div class="cz-cond">Certificado: '+ENG.fmt(c.taxaCertificado)+' (em duas prestações)</div>';
+    }else if(c.condicoes){
+      h+='<div class="cz-cond">'+c.condicoes+'</div>';
+    }
     h+='<a class="cz-btn" target="_blank" rel="noopener" href="'+ENG.whatsapp(c,info,modalidade)+'">Inscrever-me — '+modalidade+'</a>'
       +'<div class="cz-nota">Ao clicar, o WhatsApp abre com os dados do curso. Não precisa de copiar o número; a secretaria confirma a inscrição.</div></div>';
     return h;
