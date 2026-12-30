@@ -4,7 +4,7 @@
    serve de semente e de reserva offline. */
 window.CURSOS_DADOS={
   versao:'2.0',
-  contactos:{whatsapp:'852652545',telefones:'841069443 | 852652545'},
+  contactos:{whatsapp:'852652545',telefones:'852652545 | 879444018'},
   cursos:[
     {id:'ele-inst',nome:'Eletricidade Instaladora',categoria:'Electricidade',duracao:'6 meses',modalidade:'Segunda a sexta ou Sábado',horarios:'Seg–Sex (turnos) · Sábado 07h–13h',precoNormal:2000,inscricaoNormal:500,taxaCertificado:null,disponivel:true,descricao:'Instalações elétricas residenciais, comerciais e industriais, quadros, esquemas e segurança.',condicoes:'Requisitos: cópia de BI, 2 fotos tipo passe, certificado da 9.ª ou 10.ª classe.',imagem:'',variantes:[{modalidade:'Sábado (3 meses)',mensalidade:1485,inscricao:800}]},
     {id:'ele-ind',nome:'Eletricidade Industrial',categoria:'Electricidade',duracao:'6 meses',modalidade:'Segunda a sexta',horarios:'Seg–Sex (turnos)',precoNormal:2500,inscricaoNormal:500,taxaCertificado:null,disponivel:true,descricao:'Comandos elétricos, manutenção, automação e partida de motores.',condicoes:'',imagem:'',variantes:[]},

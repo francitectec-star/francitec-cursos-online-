@@ -1237,6 +1237,26 @@ footer{
     padding:22px 18px
   }
 }
+
+/* PAGAMENTO ONLINE — 2027 */
+.payment-owner{max-width:720px;margin:0 auto 22px;padding:18px 22px;border-radius:14px;background:#eef4fb;text-align:center;border:1px solid #dce7f3}
+.payment-owner-label,.payment-network{display:block;color:var(--muted);font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.payment-owner strong{display:block;color:var(--navy);font-size:1.25rem;margin:3px 0}
+.payment-owner span:last-child{font-size:.82rem;color:var(--muted)}
+.payment-numbers{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.payment-number-card{padding:24px;border:1px solid #dce7f3;border-radius:16px;background:#fff;text-align:center;box-shadow:0 6px 20px rgba(10,37,64,.06)}
+.payment-number{display:block;color:var(--navy);font-size:clamp(1.6rem,4vw,2.2rem);letter-spacing:1px;margin:8px 0 15px}
+.payment-number-card .btn{min-width:170px}
+.payment-steps{max-width:900px;margin:22px auto;padding:24px 28px;border-radius:16px;background:#f5f8fc}
+.payment-steps h3,.payment-proof h3{color:var(--navy);margin-bottom:10px}
+.payment-steps ol{padding-left:22px;color:var(--text);display:grid;gap:8px;font-size:.9rem}
+.payment-warning{margin-top:16px;padding:12px 14px;border-left:4px solid var(--orange);background:#fff4eb;border-radius:8px;color:#75401e;font-size:.82rem}
+.payment-proof{max-width:900px;margin:25px auto 0;display:grid;grid-template-columns:.85fr 1.15fr;gap:28px;align-items:start;padding:28px;border:1px solid #e3eaf2;border-radius:18px;background:#fff;box-shadow:var(--shadow)}
+.payment-proof>div>p{color:var(--muted);font-size:.88rem}
+.payment-proof form{min-width:0}
+.payment-proof .field{margin-bottom:12px}
+@media(max-width:700px){.payment-numbers,.payment-proof{grid-template-columns:1fr}.payment-steps{padding:20px 18px}.payment-proof{padding:20px}.payment-number-card{padding:20px}}
+
 </style>
 </head>
 
@@ -1264,11 +1284,11 @@ class="logo-img">
 <a href="#sobre">Sobre</a>
 <a href="#consulta">Cursos</a>
 <a href="#promocoes">Promoções</a>
-<a href="#pagamento">Pagamentos</a>
+<a href="#pagamento">Pagar inscrição</a>
 <a href="#galeria">Galeria</a>
         <a href="#conquistas">Conquistas</a>
 <a href="#contacto">Contacto</a>
-<a href="#contacto" class="btn-nav">Pré-inscrição</a>
+<a href="#contacto" class="btn-nav">Inscrever-me</a>
 </div>
 
 </div>
@@ -1286,7 +1306,7 @@ class="logo-img">
 <div class="hero-content">
 
 <div class="hero-badge">
-📢 Inscrições abertas — Turma 2026
+📢 Inscrições abertas — Turmas 2027
 </div>
 
 <h1>
@@ -1303,6 +1323,10 @@ e preparar-se para o mercado de trabalho.
 <div class="hero-cta">
 <a href="#contacto" class="btn btn-primary">
 Fazer pré-inscrição
+</a>
+
+<a href="#pagamento" class="btn btn-ghost">
+Pagar inscrição
 </a>
 
 <a href="#cursos" class="btn btn-ghost">
@@ -1383,7 +1407,7 @@ com componente prática e teórica, para jovens e adultos.
 </p>
 
 <div class="slogan">
-“Formamos hoje, transformamos o amanhã!”
+“O teu futuro começa aqui, do aprendizado à profissão.”
 </div>
 
 <ul class="sobre-list">
@@ -1400,7 +1424,7 @@ Instrutores experientes
 
 <li>
 <span class="ico">✔</span>
-Certificado no final da formação
+Certificação conforme as condições da formação
 </li>
 
 <li>
@@ -1408,7 +1432,7 @@ Certificado no final da formação
 Opção de estudar de segunda a sexta ou aos sábados
 </li>
   <li>
-<span class="ico">✔</span> Formadores experientes e certificado reconhecido
+<span class="ico">✔</span> Acompanhamento por formadores
 </li>
 
 <li>
@@ -1488,702 +1512,121 @@ CONSULTAR CURSOS E <span class="dot">PREÇOS</span>
 </section>
 
 <section class="cursos" id="cursos">
-
-<div class="container">
-
-<div class="cursos-head">
-
-<div>
-
-<span class="tag">
-Oferta formativa
-</span>
-
-<h2>
-Os nossos <span class="dot">cursos</span>
-</h2>
-
-<p class="lead">
-Escolha a formação que combina com os seus objetivos.
-</p>
-
-</div>
-
-<div class="promo-tag">
-⭐ Promoção: inscrição 500 MT · mensalidade 1.800 MT para todos os cursos (excepto Inglês, Informática e Sistema Fotovoltaico)
-</div>
-
-</div>
-
-
-<div class="cursos-grid">
-
-
-<div class="card">
-
-<div class="emoji">⚡</div>
-
-<h3>
-Eletricidade Instaladora
-</h3>
-
-<p>
-Instalações elétricas residenciais, comerciais e industriais,
-quadros, esquemas e segurança.
-</p>
-
-<div class="meta">
-<span class="pill gold">6 meses</span>
-<span class="pill">+ Fotovoltaico</span>
-</div>
-
-<div class="price">
-<b>1.800</b>
-<small>MT/mês</small>
-</div>
-
-<a href="#contacto" class="btn btn-primary">
-Pré-inscrição
-</a>
-
-</div>
-
-
-<div class="card">
-
-<div class="emoji">🏭</div>
-
-<h3>
-Eletricidade Industrial
-</h3>
-
-<p>
-Comandos elétricos, manutenção, automação e partida de motores.
-</p>
-
-<div class="meta">
-<span class="pill gold">6 meses</span>
-</div>
-
-<div class="price">
-<b>1.800</b>
-<small>MT/mês</small>
-</div>
-
-<a href="#contacto" class="btn btn-primary">
-Pré-inscrição
-</a>
-
-</div>
-
-
-<div class="card">
-
-<div class="emoji">🔧</div>
-
-<h3>
-Mecânica Auto
-</h3>
-
-<p>
-Diagnóstico, manutenção preventiva e corretiva e prática em veículos.
-</p>
-
-<div class="meta">
-<span class="pill gold">6 meses</span>
-</div>
-
-<div class="price">
-<b>2.500</b>
-<small>MT/mês</small>
-</div>
-
-<a href="#contacto" class="btn btn-primary">
-Pré-inscrição
-</a>
-
-</div>
-
-
-<div class="card">
-
-<div class="emoji">⚙️</div>
-
-<h3>
-Máquinas e Comandos Elétricos
-</h3>
-
-<p>
-Painéis, comandos e dimensionamento de sistemas elétricos.
-</p>
-
-<div class="meta">
-<span class="pill gold">3 meses</span>
-<span class="pill orange">Sábados</span>
-</div>
-
-<div class="price">
-<b>350</b>
-<small>MT/mês · Sábados</small>
-</div>
-
-<a href="#contacto" class="btn btn-orange">
-Pré-inscrição
-</a>
-
-</div>
-
-
-<div class="card">
-
-<div class="emoji">☀️</div>
-
-<h3>
-Sistema Fotovoltaico
-</h3>
-
-<p>
-Instalação, configuração e dimensionamento de sistemas solares.
-</p>
-
-<div class="meta">
-<span class="pill gold">3 meses</span>
-<span class="pill orange">Sábados</span>
-</div>
-
-<div class="price">
-<b>4.000</b>
-<small>MT/mês</small>
-</div>
-
-<a href="#contacto" class="btn btn-primary">
-Pré-inscrição
-</a>
-
-</div>
-
-<div class="card">
-
-<div class="emoji">🦺</div>
-
-<h3>
-HST — Higiene e Segurança no Trabalho
-</h3>
-
-<p>
-Normas de higiene, prevenção e segurança no trabalho para ambientes profissionais.
-</p>
-
-<div class="meta">
-<span class="pill gold">3 meses</span>
-<span class="pill orange">Sábados</span>
-</div>
-
-<div class="price">
-<b>1.485</b>
-<small>MT/mês</small>
-</div>
-
-<a href="#contacto" class="btn btn-primary">
-Pré-inscrição
-</a>
-
-</div>
-
-
-<div class="card">
-
-<div class="emoji">💻</div>
-
-<h3>
-Informática Básica
-</h3>
-
-<p>
-Computador, internet, Word, Excel e competências digitais essenciais.
-</p>
-
-<div class="meta">
-<span class="pill gold">2 meses</span>
-</div>
-
-<div class="price">
-<b>1.000</b>
-<small>MT/mês</small>
-</div>
-
-<a href="#contacto" class="btn btn-primary">
-Pré-inscrição
-</a>
-
-</div>
-
-
-<div class="card">
-
-<div class="emoji">🖥️</div>
-
-<h3>
-Informática Avançada
-</h3>
-
-<p>
-Conteúdos avançados de informática para desenvolvimento profissional.
-</p>
-
-<div class="meta">
-<span class="pill gold">2 meses</span>
-</div>
-
-<div class="price">
-<b>1.800</b>
-<small>MT/mês</small>
-</div>
-
-<a href="#contacto" class="btn btn-primary">
-Pré-inscrição
-</a>
-
-</div>
-
-
-<div class="card">
-
-<div class="emoji">❄️</div>
-
-<h3>
-Refrigeração
-</h3>
-
-<p>
-Instalação, manutenção e reparação de sistemas de frio e climatização.
-</p>
-
-<div class="meta">
-<span class="pill gold">3 meses</span>
-</div>
-
-<div class="price">
-<b>1.800</b>
-<small>MT/mês</small>
-</div>
-
-<a href="#contacto" class="btn btn-primary">
-Pré-inscrição
-</a>
-
-</div>
-
-
-<div class="card">
-
-<div class="emoji">🚰</div>
-
-<h3>
-Canalização
-</h3>
-
-<p>
-Instalações hidráulicas, redes de água e esgotos, manutenção e reparação.
-</p>
-
-<div class="meta">
-<span class="pill gold">6 meses</span>
-</div>
-
-<div class="price">
-<b>1.800</b>
-<small>MT/mês</small>
-</div>
-
-<a href="#contacto" class="btn btn-primary">
-Pré-inscrição
-</a>
-
-</div>
-
-
-<div class="card">
-
-<div class="emoji">👶</div>
-
-<h3>
-Educação de Infância
-</h3>
-
-<p>
-Pedagogia, atividades lúdicas, cuidados e preparação para trabalhar com crianças.
-</p>
-
-<div class="meta">
-<span class="pill gold">6 meses</span>
-</div>
-
-<div class="price">
-<b>1.800</b>
-<small>MT/mês</small>
-</div>
-
-<a href="#contacto" class="btn btn-primary">
-Pré-inscrição
-</a>
-
-</div>
-
-
-<div class="card">
-
-<div class="emoji">📋</div>
-
-<h3>
-Secretariado Executivo
-</h3>
-
-<p>
-Atendimento, organização, comunicação e técnicas administrativas.
-</p>
-
-<div class="meta">
-<span class="pill gold">6 meses</span>
-</div>
-
-<div class="price">
-<b>2.000</b>
-<small>MT/mês</small>
-</div>
-
-<a href="#contacto" class="btn btn-primary">
-Pré-inscrição
-</a>
-
-</div>
-
-
-<div class="card">
-
-<div class="emoji">🇬🇧</div>
-
-<h3>
-Inglês
-</h3>
-
-<p>
-Inglês para comunicação e utilização profissional.
-</p>
-
-<div class="meta">
-<span class="pill gold">6 meses</span>
-</div>
-
-<div class="price">
-<b>600</b>
-<small>MT/mês</small>
-</div>
-
-<a href="#contacto" class="btn btn-primary">
-Pré-inscrição
-</a>
-
-</div>
-
-
-</div>
-</div>
+  <div class="container">
+    <div class="cursos-head">
+      <div>
+        <span class="tag">Oferta formativa 2027</span>
+        <h2>Encontre o curso certo para o seu <span class="dot">futuro</span></h2>
+        <p class="lead">Consulte o catálogo actualizado, compare a duração, as modalidades, os horários e os valores aplicáveis a cada formação.</p>
+      </div>
+      <a href="#consulta" class="btn btn-primary">Consultar cursos e preços</a>
+    </div>
+    <div class="dif-grid">
+      <div class="dif"><span class="ico">⚡</span><div><b>Formação técnica</b><p>Electricidade, energia solar, mecânica, refrigeração e outras áreas profissionais.</p></div></div>
+      <div class="dif"><span class="ico">💻</span><div><b>Competências digitais</b><p>Formação em informática e ferramentas úteis para o trabalho.</p></div></div>
+      <div class="dif"><span class="ico">📚</span><div><b>Formação administrativa</b><p>Educação, secretariado, línguas e áreas de apoio profissional.</p></div></div>
+    </div>
+  </div>
 </section>
-
 
 <!-- =========================
      PROMOÇÕES
 ========================= -->
 
 <section id="promocoes">
-
-<div class="container">
-
-<span class="tag">
-Cursos aos sábados
-</span>
-
-<h2>
-Uma oportunidade para quem
-<span class="dot">trabalha ou estuda</span>
-</h2>
-
-<div class="promo-grid">
-
-
-<div class="promo-card">
-
-<h3>
-Promoção dos cursos aos sábados
-</h3>
-
-<div class="price-big">
-350 <small>MT</small>
-</div>
-
-<p>
-Inscrição de 350 MT e mensalidade de 350 MT nos cursos de sábado: Eletricidade Instaladora, Máquinas e Comandos Elétricos e Informática (3 meses).
-</p>
-
-<p style="margin-top:7px">
-<strong>
-Educação de Infância aos sábados: inscrição 800 MT · mensalidade 800 MT
-</strong>
-</p>
-
-<div class="note">
-⚠️ O Sistema Fotovoltaico não faz parte desta promoção.
-Aos sábados: 4.000 MT/mês.
-</div>
-
-</div>
-
-
-<div class="schedule-card">
-
-<h3>
-Horários disponíveis aos sábados
-</h3>
-
-<div class="sched-table">
-
-<div class="sched-row">
-<b>07:00 — 09:00</b>
-<span class="turma">1.ª Turma</span>
-</div>
-
-<div class="sched-row">
-<b>09:00 — 11:00</b>
-<span class="turma">2.ª Turma</span>
-</div>
-
-<div class="sched-row">
-<b>11:00 — 13:00</b>
-<span class="turma">3.ª Turma</span>
-</div>
-
-<div class="sched-row">
-<b>13:00 — 15:00</b>
-<span class="turma">4.ª Turma</span>
-</div>
-
-<div class="sched-row">
-<b>15:00 — 17:00</b>
-<span class="turma">5.ª Turma</span>
-</div>
-
-</div>
-
-<p style="font-size:.78rem;color:var(--muted);margin-top:12px">
-O turno será escolhido no formulário de pré-inscrição.
-</p>
-
-</div>
-
-</div>
-</div>
+  <div class="container">
+    <span class="tag">Organização das turmas</span>
+    <h2>Escolha um horário compatível com a sua <span class="dot">rotina</span></h2>
+    <p class="lead">A disponibilidade de cada horário depende do curso e da abertura da respectiva turma. Confirme as vagas e os valores no catálogo ou com a secretaria antes de efectuar o pagamento.</p>
+    <div class="schedule-card" style="max-width:760px;margin:30px auto 0">
+      <h3>Horários de referência aos sábados</h3>
+      <div class="sched-table">
+        <div class="sched-row"><b>07:00 — 09:00</b><span class="turma">1.ª Turma</span></div>
+        <div class="sched-row"><b>09:00 — 11:00</b><span class="turma">2.ª Turma</span></div>
+        <div class="sched-row"><b>11:00 — 13:00</b><span class="turma">3.ª Turma</span></div>
+        <div class="sched-row"><b>13:00 — 15:00</b><span class="turma">4.ª Turma</span></div>
+        <div class="sched-row"><b>15:00 — 17:00</b><span class="turma">5.ª Turma</span></div>
+      </div>
+      <p style="font-size:.82rem;color:var(--muted);margin-top:14px">Os horários são indicativos. A secretaria confirmará a turma disponível para o curso escolhido.</p>
+      <a href="#consulta" class="btn btn-primary" style="margin-top:14px">Ver cursos e condições</a>
+    </div>
+  </div>
 </section>
-
 
 <!-- =========================
-     PAGAMENTOS
+     PAGAMENTO DE INSCRIÇÃO
 ========================= -->
-
 <section class="pagamento" id="pagamento">
-
-<div class="container">
-
-<div class="pagamento-head">
-
-<span class="tag">
-Pagamento fácil
-</span>
-
-<h2>
-Pague a sua formação por
-<span class="dot">M-Pesa</span>
-</h2>
-
-<p class="lead">
-Escolha o pagamento correspondente à sua inscrição
-ou à promoção dos cursos aos sábados.
-</p>
-
-</div>
-
-
-<div class="pagamento-grid">
-
-
-<!-- INSCRIÇÃO -->
-
-<div class="pagamento-card">
-
-<div class="pagamento-icon">
-📝
-</div>
-
-<h3>
-Taxa de inscrição
-</h3>
-
-<div class="pagamento-preco">
-800 <small>MT</small>
-</div>
-
-<p>
-Pagamento da taxa de inscrição.
-</p>
-
-<a
-href="https://zumbopay.com/pay/taxa-de-inscricao-franci-oer"
-class="btn btn-primary"
-target="_blank"
-rel="noopener">
-
-💳 Pagar inscrição
-
-</a>
-
-</div>
-
-
-<!-- 1 CURSO -->
-
-<div class="pagamento-card destaque">
-
-<span class="pagamento-selo">
-PROMOÇÃO
-</span>
-
-<div class="pagamento-icon">
-🎓
-</div>
-
-<h3>
-1 curso aos sábados
-</h3>
-
-<div class="pagamento-preco">
-4.000 <small>MT</small>
-</div>
-
-<p>
-Taxa promocional para 1 curso aos sábados.
-Não inclui Sistema Fotovoltaico.
-</p>
-
-<a
-href="https://zumbopay.com/pay/cursos-de-sabados-1-curs"
-class="btn btn-orange"
-target="_blank"
-rel="noopener">
-
-🎓 Pagar 1 curso
-
-</a>
-
-</div>
-
-
-<!-- 2 CURSOS -->
-
-<div class="pagamento-card destaque">
-
-<span class="pagamento-selo">
-PROMOÇÃO
-</span>
-
-<div class="pagamento-icon">
-🎓🎓
-</div>
-
-<h3>
-2 cursos aos sábados
-</h3>
-
-<div class="pagamento-preco">
-4.000 <small>MT</small>
-</div>
-
-<p>
-Taxa promocional para 2 cursos aos sábados.
-Não inclui Sistema Fotovoltaico.
-</p>
-
-<a
-href="https://zumbopay.com/pay/curso-de-sabado-2-cursos-nn7"
-class="btn btn-orange"
-target="_blank"
-rel="noopener">
-
-🎓🎓 Pagar 2 cursos
-
-</a>
-
-</div>
-
-
-</div>
-
-
-<!-- M-PESA -->
-
-<div class="mpesa-info">
-
-<div class="mpesa-icon">
-📱
-</div>
-
-<div>
-
-<h3>
-Pagamento direto por M-Pesa
-</h3>
-
-<p>
-<strong>Número M-Pesa:</strong>
-</p>
-
-<strong class="mpesa-number">
-841 069 443
-</strong>
-
-<span class="mpesa-holder">
-Titular: Francisco Armando Cossa
-</span>
-
-<small>
-Antes de confirmar, verifique se o nome do beneficiário é
-Francisco Armando Cossa.
-</small>
-
-<a
-href="tel:*150%23"
-class="btn btn-primary"
-style="margin-top:12px">
-
-📱 Pagar por M-Pesa
-
-</a>
-
-<a
-href="#contacto"
-class="btn btn-orange"
-style="margin-top:12px">
-
-📤 Enviar comprovativo
-
-</a>
-
-</div>
-
-</div>
-
-</div>
+  <div class="container">
+    <div class="pagamento-head">
+      <span class="tag">Inscrição online</span>
+      <h2>Faça o pagamento da sua <span class="dot">inscrição</span></h2>
+      <p class="lead">Pode efectuar o pagamento directamente pelo seu serviço de carteira móvel, usando um dos números oficiais abaixo. Confirme sempre o nome do titular antes de concluir a operação.</p>
+    </div>
+
+    <div class="payment-owner">
+      <span class="payment-owner-label">Titular dos números</span>
+      <strong>Francisco Armando Cossa</strong>
+      <span>Centro de Formação Profissional Francitec</span>
+    </div>
+
+    <div class="payment-numbers">
+      <article class="payment-number-card">
+        <span class="payment-network">Número de pagamento 1</span>
+        <strong class="payment-number" id="payment-number-1">852 652 545</strong>
+        <button class="btn btn-primary copy-payment" type="button" data-copy="852652545">Copiar número</button>
+      </article>
+      <article class="payment-number-card">
+        <span class="payment-network">Número de pagamento 2</span>
+        <strong class="payment-number" id="payment-number-2">879 444 018</strong>
+        <button class="btn btn-primary copy-payment" type="button" data-copy="879444018">Copiar número</button>
+      </article>
+    </div>
+
+    <div class="payment-steps">
+      <h3>Como efectuar a inscrição</h3>
+      <ol>
+        <li>Preencha primeiro a pré-inscrição e confirme o curso e a modalidade.</li>
+        <li>Consulte o valor exacto da taxa de inscrição aplicável ao curso escolhido.</li>
+        <li>Transfira o valor para um dos números apresentados. O titular deverá aparecer como <strong>Francisco Armando Cossa</strong>.</li>
+        <li>Preencha o formulário abaixo e envie o comprovativo pelo WhatsApp.</li>
+      </ol>
+      <p class="payment-warning">A transferência não confirma automaticamente a matrícula. A inscrição será validada pela secretaria após a conferência do pagamento e dos dados do candidato.</p>
+    </div>
+
+    <div class="payment-proof">
+      <div>
+        <span class="tag">Enviar comprovativo</span>
+        <h3>Já efectuou o pagamento?</h3>
+        <p>Indique os seus dados. O WhatsApp será aberto com a mensagem preparada. Anexe a fotografia ou captura do comprovativo antes de enviar.</p>
+      </div>
+      <form id="payment-proof-form">
+        <div class="field">
+          <label for="pay-name">Nome completo</label>
+          <input id="pay-name" type="text" placeholder="Nome do candidato" required>
+        </div>
+        <div class="field">
+          <label for="pay-phone">Número de telefone</label>
+          <input id="pay-phone" type="tel" placeholder="Seu contacto" required>
+        </div>
+        <div class="field">
+          <label for="pay-course">Curso e modalidade</label>
+          <input id="pay-course" type="text" placeholder="Ex.: Eletricidade Instaladora — sábado" required>
+        </div>
+        <div class="field">
+          <label for="pay-amount">Valor pago (MT)</label>
+          <input id="pay-amount" type="number" min="1" step="1" placeholder="Indique o valor transferido" required>
+        </div>
+        <div class="field">
+          <label for="pay-reference">Referência ou código da transacção (opcional)</label>
+          <input id="pay-reference" type="text" placeholder="Código que aparece no comprovativo">
+        </div>
+        <button class="btn btn-orange" type="submit">Enviar dados e comprovativo pelo WhatsApp</button>
+        <p class="form-note">Depois de abrir o WhatsApp, anexe o comprovativo da transacção à conversa.</p>
+      </form>
+    </div>
+  </div>
 </section>
-
 
 <!-- =========================
      GALERIA
@@ -2595,7 +2038,7 @@ Telefone / WhatsApp
 </b>
 
 <span>
-84 106 9443 · 85 265 2545
+85 265 2545 · 87 944 4018
 </span>
 
 </div>
@@ -3008,7 +2451,7 @@ Khongolote — Maputo
 
 <div class="foot-bottom">
 
-© 2026 Francitec — Centro de Formação Profissional ·
+© 2027 Francitec — Centro de Formação Profissional ·
 Maputo, Moçambique · Todos os direitos reservados.
 
 </div>
@@ -3261,7 +2704,7 @@ function carregarCursos(){
 
 
     cursoHelp.textContent =
-    '1 curso: 1.800 MT. Todos os cursos: 1.800 MT/mês. Sistema Fotovoltaico: 4.000 MT/mês e não participa da promoção.';
+    'Os valores de inscrição e mensalidade variam conforme o curso e a modalidade. Consulte a tabela de cursos ou confirme com a secretaria.';
 
   }
 
@@ -3283,7 +2726,7 @@ function carregarCursos(){
 
 
     cursoHelp.textContent =
-    'Selecione o curso de segunda a sexta e consulte a mensalidade correspondente.';
+    'Selecione o curso. O valor exacto da inscrição e da mensalidade será confirmado conforme a oferta em vigor.';
 
   }
 
@@ -3497,10 +2940,10 @@ function(e){
     ){
 
       texto +=
-      '*Valor:* 4.000 MT/mês\n';
+      '*Valor:* confirmar o valor aplicável junto da secretaria.\n';
 
       texto +=
-      '*Promoção:* Não aplicável ao Sistema Fotovoltaico\n';
+      '';
 
     }
 
@@ -3515,7 +2958,7 @@ function(e){
       + '\n';
 
       texto +=
-      '*Mensalidade:* 1.800 MT (semana) · 350 MT (sábado) · Infância sábado 800 MT\n';
+      '*Mensalidade:* confirmar o valor aplicável ao curso e à modalidade.\n';
 
     }
 
@@ -3525,7 +2968,7 @@ function(e){
     else{
 
       texto +=
-      '*Mensalidade:* 1.800 MT (semana) · 350 MT (sábado) · Infância sábado 800 MT\n';
+      '*Mensalidade:* confirmar o valor aplicável ao curso e à modalidade.\n';
 
     }
 
@@ -3539,7 +2982,7 @@ function(e){
   else{
 
     texto +=
-    '*Taxa de inscrição:* 800 MT\n';
+    '*Taxa de inscrição:* confirmar o valor aplicável ao curso e à modalidade.\n';
 
   }
 
@@ -3570,8 +3013,41 @@ function(e){
 
 </script>
 
-<script src="js/cursos-dados.js?v=2.9"></script>
-<script src="js/consulta.js?v=2.9"></script>
+
+<script>
+(function(){
+  document.querySelectorAll('.copy-payment').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var number=btn.getAttribute('data-copy');
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(number).then(function(){
+          var old=btn.textContent;btn.textContent='Número copiado';setTimeout(function(){btn.textContent=old;},1800);
+        }).catch(function(){window.prompt('Copie o número de pagamento:',number);});
+      }else{window.prompt('Copie o número de pagamento:',number);}
+    });
+  });
+  var form=document.getElementById('payment-proof-form');
+  if(form)form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=function(id){return document.getElementById(id).value.trim();};
+    var lines=[
+      'Olá Francitec. Já efectuei o pagamento da taxa de inscrição e envio os meus dados para validação.',
+      '',
+      '*Nome:* '+v('pay-name'),
+      '*Telefone:* '+v('pay-phone'),
+      '*Curso/modalidade:* '+v('pay-course'),
+      '*Valor pago:* '+v('pay-amount')+' MT',
+      '*Referência da transacção:* '+(v('pay-reference')||'Não indicada'),
+      '',
+      'Vou anexar o comprovativo nesta conversa. Por favor, confirmem a recepção e a validação do pagamento.'
+    ];
+    window.open('https://wa.me/258852652545?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
+  });
+})();
+</script>
+
+<script src="js/cursos-dados.js?v=3.0"></script>
+<script src="js/consulta.js?v=3.0"></script>
 <script src="js/galeria.js?v=1.0"></script>
 
 <div id="lb" onclick="this.style.display='none'" style="display:none;position:fixed;inset:0;background:rgba(10,20,45,.92);z-index:2000;cursor:zoom-out;text-align:center">
