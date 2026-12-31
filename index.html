@@ -1256,6 +1256,8 @@ footer{
 @media(max-width:700px){.payment-numbers,.payment-proof{grid-template-columns:1fr}.payment-steps{padding:20px 18px}.payment-proof{padding:20px}.payment-number-card{padding:20px}}
 
 </style>
+<link rel="canonical" href="https://francitectec-star.github.io/francitec-cursos-online-/">
+<meta name="robots" content="index,follow">
 </head>
 
 <body>
@@ -1307,10 +1309,7 @@ class="logo-img">
 📢 Inscrições abertas — Turmas 2027
 </div>
 
-<h1>
-O teu futuro profissional começa
-<span>aqui e agora.</span>
-</h1>
+<h1>Qual é o curso que queres fazer <span>em 2027?</span></h1>
 
 <p>
 Centro de Formação Profissional em Maputo, Moçambique.
@@ -1381,7 +1380,7 @@ Quem é a <span class="dot">Francitec</span>
 
 <div class="sobre-img">
 
-<img
+<img loading="lazy"
 src="images/b6d7650e-741e-43b1-a013-01d46d80194d.jpg"
 alt="Equipa Francitec">
 
@@ -1713,19 +1712,19 @@ Formandos que constroem o
 <div class="equipa-grid">
 
 <div class="equipa-item">
-<img
+<img loading="lazy"
 src="images/bc2198aa-de13-49b8-93a4-bbfdbd09f727.jpg"
 alt="Formandos Francitec">
 </div>
 
 <div class="equipa-item">
-<img
+<img loading="lazy"
 src="images/2fb61edb-918c-49cb-b33c-ab1bc69307a5.jpg"
 alt="Formandos Francitec">
 </div>
 
 <div class="equipa-item">
-<img
+<img loading="lazy"
 src="images/afd18610-3991-4000-aef4-263b4cde978b.jpg"
 alt="Formandos Francitec">
 </div>
@@ -1767,7 +1766,7 @@ Cada formação concluída é uma nova etapa.
 
 <div class="grad-card">
 
-<img
+<img loading="lazy"
 src="images/9e757c97-1203-4d69-b5ee-152e5f558682.jpg"
 alt="Cerimónia">
 
@@ -1788,7 +1787,7 @@ Entrega de certificados.
 
 <div class="grad-card">
 
-<img
+<img loading="lazy"
 src="images/62fef9a6-397a-4d7e-9e8e-fb493fec852b.jpg"
 alt="Celebração">
 
@@ -1809,7 +1808,7 @@ Formação concluída.
 
 <div class="grad-card">
 
-<img
+<img loading="lazy"
 src="images/ab93860e-572c-44d8-817b-6a6d2fa5345f.jpg"
 alt="Formandos">
 
@@ -1830,7 +1829,7 @@ Equipa completa.
 
 <div class="grad-card">
 
-<img
+<img loading="lazy"
 src="images/f26ddb12-a22f-4634-afcd-d7a55dfc6061.jpg"
 alt="Cerimónia">
 
@@ -2988,6 +2987,49 @@ function(e){
 <p style="color:#fff;font-size:13px;margin-top:8px" id="lb-cap"></p>
 </div>
 <style>.gallery-item img{cursor:zoom-out}</style>
+
+<style>
+#ft-help{position:fixed;bottom:18px;left:14px;z-index:1500;max-width:calc(100vw - 28px);font:inherit}
+#ft-help button,#ft-help select,#ft-help a{font:inherit}
+#ft-toggle,#ft-panel button,#ft-panel a,.ft-share{cursor:pointer;border:1px solid #d8dee9;border-radius:9px;padding:10px 13px;background:#fff;color:#0a2540;font-weight:600}
+#ft-toggle{background:#0a2540;color:#fff;border:2px solid #f5b800;box-shadow:0 3px 15px #0003}
+#ft-panel{width:340px;max-width:100%;max-height:65vh;overflow:auto;background:#fff;color:#0a2540;border:1px solid #d8dee9;border-radius:14px;padding:15px;box-shadow:0 8px 35px #0003;margin-bottom:8px}
+#ft-panel[hidden]{display:none}#ft-panel select{width:100%;padding:9px;margin:8px 0}#ft-panel p{white-space:pre-line;font-size:14px;margin:10px 0}#ft-panel a{display:block;text-align:center;margin-top:8px}#ft-panel .ft-questions{display:flex;flex-wrap:wrap;gap:5px}#ft-panel .ft-questions button{font-size:12px;padding:7px}
+.ft-share{width:100%;margin-top:7px;font-size:13px}.ft-share:focus-visible,#ft-help button:focus-visible{outline:3px solid #f5b800}
+#consulta,#contacto{scroll-margin-top:100px}
+@media(max-width:600px){#ft-help{bottom:12px;left:8px}#ft-panel{width:310px;max-width:calc(100vw - 16px)}}
+</style>
+<div id="ft-help"><div id="ft-panel" hidden role="region" aria-label="Assistente Francitec">
+<strong>Assistente Francitec</strong><p>Olá! Escolhe um curso ou uma pergunta. Sou um assistente automático de informações.</p>
+<label for="ft-course">Curso de interesse</label><select id="ft-course"><option value="">Escolher curso</option></select>
+<div class="ft-questions"><button type="button" data-ft="preco">Preços e duração</button><button type="button" data-ft="inicio">Início das aulas</button><button type="button" data-ft="docs">Documentos</button><button type="button" data-ft="local">Localização</button></div>
+<p id="ft-answer" aria-live="polite"></p><a id="ft-wa" href="https://wa.me/258852652545" target="_blank" rel="noopener">Falar com a secretaria</a><a id="ft-register" href="#contacto">Fazer pré-inscrição</a></div>
+<button id="ft-toggle" type="button" aria-expanded="false" aria-controls="ft-panel">Precisas de ajuda?</button></div>
+<script>
+(function(){
+'use strict';
+var q=function(id){return document.getElementById(id);};
+var norm=function(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/electric/g,'eletric').trim();};
+var list=function(){var out=[],seen=new Set();(window.CURSOS_DADOS.cursos||[]).filter(function(c){return c.disponivel;}).forEach(function(c){[{modalidade:c.modalidade,duracao:c.duracao,base:true}].concat(c.variantes||[]).forEach(function(v){var key=c.nome+'|'+v.modalidade;if(seen.has(key))return;seen.add(key);out.push({c:c,m:v.modalidade,d:v.duracao||c.duracao,key:c.id+'~'+v.modalidade,base:v.base});});});return out;};
+var selected=function(){return list().find(function(x){return x.key===q('ft-course').value;});};
+var params=new URLSearchParams(location.search);
+function source(){return ['utm_source','utm_medium','utm_campaign','utm_content'].map(function(k){return params.get(k)?k+': '+params.get(k).slice(0,100):'';}).filter(Boolean).join('\n');}
+function refresh(){var old=q('ft-course').value;q('ft-course').replaceChildren(new Option('Escolher curso',''));list().forEach(function(x){q('ft-course').add(new Option(x.c.nome+' — '+x.m,x.key));});q('ft-course').value=old;links();}
+function links(){var x=selected();q('ft-wa').href='https://wa.me/258852652545?text='+encodeURIComponent('Olá Francitec! Gostaria de informações'+(x?' sobre '+x.c.nome+' ('+x.m+')':' sobre os cursos 2027')+'.'+(source()?'\n'+source():''));}
+function answer(k){var x=selected(),a='';if(k==='preco'){if(!x)a='Escolhe primeiro o curso e a modalidade.';else{var p=window.SPI_PROMO.preco(window.CURSOS_DADOS,x.c.id,x.base?undefined:x.m);a=x.c.nome+'\n'+x.m+'\nDuração: '+x.d+'\nInscrição: '+window.SPI_PROMO.fmt(p.inscricao)+'\nMensalidade: '+window.SPI_PROMO.fmt(p.mensalidade)+(x.c.taxaCertificado?'\nCertificado: '+window.SPI_PROMO.fmt(x.c.taxaCertificado):'');}}else if(k==='inicio')a='Início previsto: 9 de Janeiro de 2027 (sábados) e 11 de Janeiro de 2027 (segunda a sexta). Confirma o horário com a secretaria.';else if(k==='docs')a='Cópia do BI, duas fotos tipo passe e certificado de habilitações, conforme informação do site.';else a='Khongolote, paragem Canhueiro, próximo à Paróquia Santa Maria.';q('ft-answer').textContent=a;}
+function prefill(x){if(!x)return;var r=q(x.m==='Aos sábados'?'sabado':'semana');if(r){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));q('curso').value=x.c.nome;q('curso').dispatchEvent(new Event('change',{bubbles:true}));}}
+q('ft-toggle').addEventListener('click',function(){var p=q('ft-panel');p.hidden=!p.hidden;this.setAttribute('aria-expanded',String(!p.hidden));});
+q('ft-course').addEventListener('change',function(){links();answer('preco');});
+q('ft-panel').addEventListener('click',function(e){var b=e.target.closest('[data-ft]');if(b)answer(b.dataset.ft);});
+q('ft-register').addEventListener('click',function(){prefill(selected());q('ft-panel').hidden=true;q('ft-toggle').setAttribute('aria-expanded','false');});
+function decorate(){var cards=q('cz-resultados');if(!cards)return;cards.querySelectorAll('.cz-card').forEach(function(card){if(card.querySelector('.ft-share'))return;var meta=card.querySelector('.cz-meta');var x=list().find(function(v){return v.c.id===card.dataset.id&&meta&&meta.textContent.includes(v.m);});if(!x)return;var b=document.createElement('button');b.type='button';b.className='ft-share';b.textContent='Partilhar este curso';b.onclick=function(){var u=new URL(location.pathname,location.origin);u.searchParams.set('curso',x.key);u.hash='consulta';if(navigator.share){navigator.share({title:x.c.nome+' | Francitec',url:u.href}).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(u.href).then(function(){b.textContent='Link copiado';}).catch(function(){prompt('Copia o link:',u.href);});}else prompt('Copia o link:',u.href);};card.appendChild(b);});}
+refresh();var cards=q('cz-resultados');if(cards){new MutationObserver(decorate).observe(cards,{childList:true});decorate();}
+document.addEventListener('cursos-dados-carregados',refresh);
+var target=list().find(function(x){return x.key===params.get('curso');});if(target){q('ft-course').value=target.key;links();prefill(target);var filter=document.querySelector('[data-cz-filtro="'+(target.m==='Aos sábados'?'sabado':'semana')+'"]');if(filter)filter.click();var search=q('cz-busca');if(search){search.value=target.c.nome;search.dispatchEvent(new Event('input',{bubbles:true}));}}
+var form=q('form-inscricao');if(form)form.addEventListener('submit',function(){var msg=q('msg');var src=source();if(src&&!msg.value.includes(src))msg.value+=(msg.value?'\n':'')+src;},true);
+})();
+</script>
+
 </body>
 </html>
 
